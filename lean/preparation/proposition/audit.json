@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Values zero and one fail primality, and two fails the second prime condition because σ(1) equals one.",
+      "clause": "subsequence",
+      "conclusion": "The witness gives Fermat form and the hypothesis that p is prime makes p a member of A019434.",
+      "definitions": "A249759 and A019434 enumerate their distinct members in increasing order, so set inclusion gives a subsequence.",
+      "dependencies": "The order argument uses the increasing enumerations. The target uses Mathlib primality and divisor sums on naturals.",
+      "hypotheses": "The two consecutive implications select primes p whose predecessor has prime positive-divisor sum.",
+      "nonvacuity": "The first listed value is three, which is prime and has σ(2) equal to three and witness m equal to zero.",
+      "quantifiers": "Every member means the universal quantifier over natural p restricted by the two primality conditions.",
+      "scope_and_credit": "This is the forward inclusion in Jaroslav Krizek’s numbered item 2. The first conjunct of the fixed Trureturing result proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime p is at least two, making the natural subtraction the ordinary positive predecessor. At p equal to two, σ(1) is not prime.",
+      "clause": "membership",
+      "conclusion": "The two conditions give the Fermat-form conclusion. Primality of p also establishes the prime part of Fermat-prime membership.",
+      "definitions": "The frozen OEIS NAME field defines A249759 by primality of p and of the divisor sum of its predecessor.",
+      "dependencies": "Mathlib Nat.Prime and ArithmeticFunction.sigma with exponent one supply the two tests. They depend only on p.",
+      "hypotheses": "Lean writes p.Prime followed by primality of σ 1 applied to p minus one. These are the two source conditions.",
+      "nonvacuity": "The frozen OEIS example p equal to seventeen has σ(16) equal to thirty-one, and both seventeen and thirty-one are prime.",
+      "quantifiers": "Both primality conditions apply to the same arbitrary natural candidate p before introducing the witness m.",
+      "scope_and_credit": "This is the membership rule from the NAME field of Krizek’s entry. The Mersenne conclusion belongs to numbered item 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Input one has just the positive divisor one and yields one. The positive predecessor makes the zero-input convention irrelevant.",
+      "clause": "divisor-sum",
+      "conclusion": "The sum is the arithmetic function being tested for primality. The consequent asserts Fermat form of p.",
+      "definitions": "At exponent one, Mathlib σ 1 adds the first powers of the positive divisors, exactly the sum in the README and the A000203 convention.",
+      "dependencies": "The Mathlib import supplies ArithmeticFunction.sigma. The target opens its notation and uses exponent one.",
+      "hypotheses": "The first prime condition makes the input positive. The second prime condition tests this divisor sum.",
+      "nonvacuity": "In the source example the predecessor sixteen has divisors one, two, four, eight and sixteen, with sum thirty-one.",
+      "quantifiers": "The generic positive n is instantiated by the predecessor of the universally quantified prime p. The sum ranges over all of its positive divisors.",
+      "scope_and_credit": "The A000203 cross-reference specifies the sum of divisors. The later OEIS remarks about the divisor count concern separate claims.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness permits zero, which yields the Fermat prime three. The target places no upper bound on p or m.",
+      "clause": "fermat-witness",
+      "conclusion": "The equality matches the nested exponent of the README and the A019434 definition. It gives forward membership in the Fermat list.",
+      "definitions": "Fermat form raises two to the power two raised to m, then adds one outside both powers. A019434 lists the primes of this form.",
+      "dependencies": "The target uses natural exponentiation and equality. The fixed Trureturing theorem supplies this existential in its first conjunct.",
+      "hypotheses": "The existential follows precisely the two primality assumptions. The first provides the primality needed for Fermat-prime membership.",
+      "nonvacuity": "The source lists three and seventeen, with valid witnesses zero and two respectively for the displayed expression.",
+      "quantifiers": "For each p satisfying the two prime conditions there exists its own natural m, which is the stated nonnegative integer witness.",
+      "scope_and_credit": "This is the full conclusion of Krizek’s item 2, recorded as a conjecture by the OEIS entry and later proved by Trureturing contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "24206170071035ef56dfa09e4087336b09020427cdd8e7be130d0cdfcd640593",
+  "repository": "lean4human/L4H-20261210-151058-6E6E-KrizekA249759FermatPrimeSubsequence",
+  "reviewer_operation": "site-review-5FT2LxHrhVn2olCAiPdUXYdJXKWDF6dkctcIkxTIeFg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states all of numbered item 2 and expands the forward subsequence relation into a universal conditional with precisely the two defining primality tests and a Fermat-form witness. The OEIS NAME and the A000203 and A019434 cross-references fix the terms. The two enumerations are strictly increasing, so set inclusion gives the requested subsequence. The prime part of Fermat-prime membership follows from the first hypothesis. The other numbered assertions are separately stated in the same source.",
+  "source_digest": "c985f1b7c8f0ea5affee6cc5056ec60a2423d409a81fc3bf50862e2e0894034b",
+  "target_id": "proposition"
+}

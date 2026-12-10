@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that every member of OEIS A249759 is a Fermat prime in OEIS A019434.",
+      "id": "subsequence",
+      "lean_fragment": "∀ p : ℕ, p.Prime → (σ 1 (p - 1)).Prime →\n    ∃ m : ℕ, p = 2 ^ (2 ^ m) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if $p$ is prime and $\\sigma(p-1)$ is prime",
+      "id": "membership",
+      "lean_fragment": "p.Prime → (σ 1 (p - 1)).Prime →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, let $\\sigma(n)=\\sum_{d\\mid n,\\ d>0}d$ be the sum of its positive divisors.",
+      "id": "divisor-sum",
+      "lean_fragment": "σ 1 (p - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "then there exists a nonnegative integer $m$ such that $p=2^{2^m}+1$.",
+      "id": "fermat-witness",
+      "lean_fragment": "∃ m : ℕ, p = 2 ^ (2 ^ m) + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c1e3440defcfd53d3c74e11a0c36e687ae05502",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition gives a nonnegative witness for every eligible p. This expresses the full forward inclusion in the Fermat primes and is proved by the first conjunct of the fixed Trureturing theorem.",
+      "credit": "The OEIS entry credits Jaroslav Krizek and dates the entry to November 13, 2014. The second conjecture is in COMMENTS. The later formal proof is credited to Trureturing contributors.",
+      "motivation": "OEIS A249759 selects primes whose predecessor has prime divisor sum. Its second conjecture asks whether these two prime conditions force Fermat form.",
+      "statement": "Prove that every member of OEIS A249759 is a Fermat prime in OEIS A019434. In other words, if $p$ is prime and $\\sigma(p-1)$ is prime, then there exists a nonnegative integer $m$ such that $p=2^{2^m}+1$.",
+      "title": "Krizek’s Fermat prime subsequence conjecture for OEIS A249759"
+    },
+    "zh": {
+      "contribution": "Lean 命题为每个符合条件的素数给出一个非负指数指标，表达对费马素数序列的完整正向包含。Trureturing 固定版本定理的第一合取证明该命题。",
+      "credit": "OEIS A249759 的 AUTHOR 栏署名 Jaroslav Krizek，条目日期为 2014 年 11 月 13 日。第二项猜想位于 COMMENTS 栏，后续形式化证明归于 Trureturing 贡献者。",
+      "motivation": "OEIS A249759 选取前驱的正因数和也是素数的素数。第二项猜想问这两个素性条件是否迫使每一项具有费马数的形式。",
+      "statement": "证明 OEIS A249759 的每一项都是 OEIS A019434 中的费马素数。也就是说，若 $p$ 是素数且 $\\sigma(p-1)$ 是素数，则存在非负整数 $m$，使得 $p=2^{2^m}+1$。",
+      "title": "Krizek 关于 OEIS A249759 的费马素数子序列猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151058-6E6E-KrizekA249759FermatPrimeSubsequence",
+  "review_scope": {
+    "boundary_cases": "Zero and one cannot pass the first prime test. For p equal to two the divisor sum is one and fails the second test. The witness m equal to zero is allowed.",
+    "correspondence": {
+      "conclusion": "Each selected p has a natural Fermat witness and remains prime by hypothesis. Inclusion of these strictly increasing lists gives the subsequence.",
+      "correspondence": "The first primality hypothesis ensures the predecessor is positive and preserves ordinary subtraction. Mathlib σ 1 matches the OEIS sum of the positive divisors.",
+      "definitions": "A249759 selects primes with prime predecessor divisor sum. A019434 is the increasing list of primes with the specified nested exponential form.",
+      "hypotheses": "The natural p is prime and the value σ 1 (p - 1) is prime. This recovers the two primality tests in the OEIS NAME field.",
+      "reviewer": "site-review-5FT2LxHrhVn2olCAiPdUXYdJXKWDF6dkctcIkxTIeFg",
+      "scope": "The review covers the complete numbered item 2. Finiteness, the Mersenne property and the indexed identity involving A249761 have independent source positions in the numbered list.",
+      "source_statement": "The second numbered conjecture in the second COMMENTS entry of OEIS A249759 states that it is a subsequence of A019434, the Fermat primes."
+    },
+    "dependencies": "The target imports Mathlib for natural arithmetic, Nat.Prime and ArithmeticFunction.sigma. The prepared proof projects the first conjunct of the fixed Trureturing theorem.",
+    "domains": "The candidate p is natural. The divisor sum is used at the positive predecessor of a prime, and the existential witness m ranges over nonnegative integers.",
+    "nonvacuity": "The recorded first term three passes both prime tests with witness zero. The example seventeen also passes both prime tests.",
+    "preparer": "site-publication-8c1e3440defcfd53d3c74e11a0c36e687ae05502",
+    "reviewer": "site-review-5FT2LxHrhVn2olCAiPdUXYdJXKWDF6dkctcIkxTIeFg",
+    "source_sha256": "c985f1b7c8f0ea5affee6cc5056ec60a2423d409a81fc3bf50862e2e0894034b",
+    "target_digest": "c869f44f80b3e5c148d143ccfeb44d004d91f3f3048d9eb3a3512ffe3f32b208"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaroslav Krizek"
+    ],
+    "locator": "A249759, COMMENTS (%C), second comment, numbered conjecture 2. NAME (%N) defines membership and the A019434 link identifies the Fermat primes.",
+    "path": "README.md",
+    "prior_credit": "Jaroslav Krizek is credited with the A249759 conjecture. The first conjunct of the TrureTuring contributors’ fixed theorem proves numbered item 2.",
+    "revision": "8c1e3440defcfd53d3c74e11a0c36e687ae05502",
+    "sha256": "c985f1b7c8f0ea5affee6cc5056ec60a2423d409a81fc3bf50862e2e0894034b"
+  },
+  "source_digest": "c985f1b7c8f0ea5affee6cc5056ec60a2423d409a81fc3bf50862e2e0894034b",
+  "sources": {
+    "README.md": {
+      "sha256": "c985f1b7c8f0ea5affee6cc5056ec60a2423d409a81fc3bf50862e2e0894034b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ArithmeticFunction.sigma in\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → (σ 1 (p - 1)).Prime →\n    ∃ m : ℕ, p = 2 ^ (2 ^ m) + 1\n",
+    "state": "preparing",
+    "target_digest": "c869f44f80b3e5c148d143ccfeb44d004d91f3f3048d9eb3a3512ffe3f32b208"
+  },
+  "target_id": "proposition"
+}
