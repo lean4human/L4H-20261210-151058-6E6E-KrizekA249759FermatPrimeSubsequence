@@ -24,6 +24,30 @@
           "value": "这一猜想说明，前驱的因数和为素数的素数都属于费马素数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero and one cannot pass the first prime test. For p equal to two the divisor sum is one and fails the second test. The witness m equal to zero is allowed.",
+        "correspondence": {
+          "conclusion": "Each selected p has a natural Fermat witness and remains prime by hypothesis. Inclusion of these strictly increasing lists gives the subsequence.",
+          "correspondence": "The first primality hypothesis ensures the predecessor is positive and preserves ordinary subtraction. Mathlib σ 1 matches the OEIS sum of the positive divisors.",
+          "definitions": "A249759 selects primes with prime predecessor divisor sum. A019434 is the increasing list of primes with the specified nested exponential form.",
+          "hypotheses": "The natural p is prime and the value σ 1 (p - 1) is prime. This recovers the two primality tests in the OEIS NAME field.",
+          "reviewer": "site-review-5FT2LxHrhVn2olCAiPdUXYdJXKWDF6dkctcIkxTIeFg",
+          "scope": "The review covers the complete numbered item 2. Finiteness, the Mersenne property and the indexed identity involving A249761 have independent source positions in the numbered list.",
+          "source_statement": "The second numbered conjecture in the second COMMENTS entry of OEIS A249759 states that it is a subsequence of A019434, the Fermat primes."
+        },
+        "dependencies": "The target imports Mathlib for natural arithmetic, Nat.Prime and ArithmeticFunction.sigma. The prepared proof projects the first conjunct of the fixed Trureturing theorem.",
+        "domains": "The candidate p is natural. The divisor sum is used at the positive predecessor of a prime, and the existential witness m ranges over nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "b6bdd36dc9e050227a40fb3fad7ada0c24036598495fdd6a9ae46938358af9e4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "24206170071035ef56dfa09e4087336b09020427cdd8e7be130d0cdfcd640593"
+        },
+        "nonvacuity": "The recorded first term three passes both prime tests with witness zero. The example seventeen also passes both prime tests.",
+        "preparer": "site-publication-8c1e3440defcfd53d3c74e11a0c36e687ae05502",
+        "reviewer": "site-review-5FT2LxHrhVn2olCAiPdUXYdJXKWDF6dkctcIkxTIeFg",
+        "source_sha256": "c985f1b7c8f0ea5affee6cc5056ec60a2423d409a81fc3bf50862e2e0894034b",
+        "target_digest": "c869f44f80b3e5c148d143ccfeb44d004d91f3f3048d9eb3a3512ffe3f32b208"
+      },
       "source": {
         "authors": [
           "Jaroslav Krizek"
@@ -34,7 +58,7 @@
         "revision": "8c1e3440defcfd53d3c74e11a0c36e687ae05502",
         "sha256": "c985f1b7c8f0ea5affee6cc5056ec60a2423d409a81fc3bf50862e2e0894034b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c869f44f80b3e5c148d143ccfeb44d004d91f3f3048d9eb3a3512ffe3f32b208"
     }
   }
