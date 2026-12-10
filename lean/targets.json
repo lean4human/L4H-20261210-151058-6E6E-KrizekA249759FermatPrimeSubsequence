@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151058-6E6E-KrizekA249759FermatPrimeSubsequence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that every member of OEIS A249759 is a Fermat prime in OEIS A019434. In other words, if $p$ is prime and $\\sigma(p-1)$ is prime, then there exists a nonnegative integer $m$ such that $p=2^{2^m}+1$.",
+          "title": "Krizek’s Fermat prime subsequence conjecture for OEIS A249759",
+          "value": "The conjecture places every prime whose predecessor has prime divisor sum among the Fermat primes."
+        },
+        "zh": {
+          "statement": "证明 OEIS A249759 的每一项都是 OEIS A019434 中的费马素数。也就是说，若 $p$ 是素数且 $\\sigma(p-1)$ 是素数，则存在非负整数 $m$，使得 $p=2^{2^m}+1$。",
+          "title": "Krizek 关于 OEIS A249759 的费马素数子序列猜想",
+          "value": "这一猜想说明，前驱的因数和为素数的素数都属于费马素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jaroslav Krizek"
+        ],
+        "locator": "A249759, COMMENTS (%C), second comment, numbered conjecture 2. NAME (%N) defines membership and the A019434 link identifies the Fermat primes.",
+        "path": "README.md",
+        "prior_credit": "Jaroslav Krizek is credited with the A249759 conjecture. The first conjunct of the TrureTuring contributors’ fixed theorem proves numbered item 2.",
+        "revision": "8c1e3440defcfd53d3c74e11a0c36e687ae05502",
+        "sha256": "c985f1b7c8f0ea5affee6cc5056ec60a2423d409a81fc3bf50862e2e0894034b"
+      },
+      "state": "preparing",
+      "target_digest": "c869f44f80b3e5c148d143ccfeb44d004d91f3f3048d9eb3a3512ffe3f32b208"
+    }
+  }
 }
